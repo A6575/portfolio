@@ -77,7 +77,7 @@ export const publicProjects: ProjectItem[] = [
       es: 'Solver de búsqueda heurística aplicando Recursive Best-First Search (RBFS) con distancia Manhattan, Walking Distance y Linear-Conflict.',
     },
     stack: ['C++', 'RBFS', 'Heuristics'],
-    githubUrl: 'https://github.com/A6575',
+    githubUrl: 'https://github.com/A6575/CI5437-p1-fifteen_puzzle',
   },
   {
     id: 'good-first-issue',
@@ -107,7 +107,7 @@ export const publicProjects: ProjectItem[] = [
       es: 'Implementación de clustering no supervisado para cuantizar paletas de color y reducir el peso de imágenes JPG manteniendo calidad visual.',
     },
     stack: ['Python', 'NumPy', 'Matplotlib'],
-    githubUrl: 'https://github.com/A6575',
+    githubUrl: 'https://github.com/A6575/CI5438-p3-clustering',
   },
   {
     id: 'linear-regression',
@@ -122,6 +122,6 @@ export const publicProjects: ProjectItem[] = [
       es: 'Implementación desde cero del algoritmo de descenso de gradiente, evaluado y visualizado sobre tres conjuntos de datos reales.',
     },
     stack: ['Python', 'Pandas', 'NumPy'],
-    githubUrl: 'https://github.com/A6575',
+    githubUrl: 'https://github.com/A6575/CI5438-p1-linear_regression',
   },
 ];
