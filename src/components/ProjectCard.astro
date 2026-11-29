@@ -1,0 +1,62 @@
+---
+import type { ProjectItem } from '../data/projects';
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="project-card" data-stack={project.stack.map((t) => t.toLowerCase()).join(',')}>
+  <div class="card-meta">
+    <span class="tag">
+      <span class="lang-en">{project.category.en}</span>
+      <span class="lang-es">{project.category.es}</span>
+    </span>
+    <span class="metric">
+      <span class="lang-en">{project.metricOrDate.en}</span>
+      <span class="lang-es">{project.metricOrDate.es}</span>
+    </span>
+  </div>
+
+  <h3>
+    <span class="lang-en">{project.title.en}</span>
+    <span class="lang-es">{project.title.es}</span>
+  </h3>
+
+  <p>
+    <span class="lang-en">{project.description.en}</span>
+    <span class="lang-es">{project.description.es}</span>
+  </p>
+
+  <div class="tech-pills">
+    {project.stack.map((tech) => (
+      <span>{tech}</span>
+    ))}
+  </div>
+
+  <div class="card-footer">
+    {project.isPrivate ? (
+      <span class="private-badge">
+        <span class="lock-dot"></span>
+        <span class="lang-en">Production · Private</span>
+        <span class="lang-es">Producción · Privado</span>
+      </span>
+    ) : (
+      <div class="card-links">
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="card-link">
+            GitHub ↗
+          </a>
+        )}
+        {project.demoUrl && (
+          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="card-link card-link-demo">
+            <span class="lang-en">Live Demo ↗</span>
+            <span class="lang-es">Demo en vivo ↗</span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</article>

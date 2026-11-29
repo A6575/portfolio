@@ -1,0 +1,161 @@
+---
+import { stackCategories, stackItems } from '../data/stack';
+---
+
+<section class="section stack-section" id="tech-stack">
+  <div class="stack-header">
+    <div>
+      <h2 class="section-title">
+        <span class="lang-en">Tech Stack</span>
+        <span class="lang-es">Stack Tecnológico</span>
+      </h2>
+      <p class="section-subtitle stack-subtitle">
+        <span class="lang-en">Filter by category or click a technology to highlight matching projects.</span>
+        <span class="lang-es">Filtra por categoría o haz clic en una tecnología para resaltar sus proyectos.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="stack-tabs" role="tablist" aria-label="Tech stack categories">
+    {stackCategories.map((cat, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class={`stack-tab ${idx === 0 ? 'is-active' : ''}`}
+        data-category-filter={cat.id}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+      >
+        <span class="lang-en">{cat.label.en}</span>
+        <span class="lang-es">{cat.label.es}</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Interactive Tech Chips -->
+  <div class="stack-chips">
+    {stackItems.map((item) => (
+      <button
+        type="button"
+        class="stack-chip"
+        data-category={item.category}
+        data-tech-id={item.id}
+        data-tech-name={item.name}
+        data-match-tags={item.matchTags.join(',')}
+        aria-pressed="false"
+      >
+        <span class="chip-dot"></span>
+        <span>{item.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Active Filter Banner -->
+  <div id="stack-filter-banner" class="stack-filter-banner" hidden>
+    <span>
+      <span class="lang-en">Filtering projects by: <strong id="filter-name-en"></strong></span>
+      <span class="lang-es">Filtrando proyectos por: <strong id="filter-name-es"></strong></span>
+    </span>
+    <button id="clear-stack-filter" type="button" class="clear-filter-btn">
+      <span class="lang-en">Clear filter ✕</span>
+      <span class="lang-es">Limpiar filtro ✕</span>
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabs = document.querySelectorAll('.stack-tab');
+    const chips = document.querySelectorAll('.stack-chip');
+    const cards = document.querySelectorAll('.project-card');
+    const banner = document.getElementById('stack-filter-banner');
+    const filterNameEn = document.getElementById('filter-name-en');
+    const filterNameEs = document.getElementById('filter-name-es');
+    const clearBtn = document.getElementById('clear-stack-filter');
+
+    // Mapa acumulativo: techId -> { name, tags }
+    const selectedTechs = new Map();
+
+    function applyProjectFilter() {
+      if (selectedTechs.size === 0) {
+        chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        cards.forEach((card) => {
+          card.classList.remove('is-dimmed', 'is-matched');
+        });
+        if (banner) banner.hidden = true;
+        return;
+      }
+
+      const activeNames = [];
+      const allMatchTags = new Set();
+      selectedTechs.forEach((entry) => {
+        activeNames.push(entry.name);
+        entry.tags.forEach((t) => allMatchTags.add(t));
+      });
+
+      chips.forEach((c) => {
+        const id = c.getAttribute('data-tech-id');
+        c.setAttribute('aria-pressed', selectedTechs.has(id) ? 'true' : 'false');
+      });
+
+      cards.forEach((card) => {
+        const cardStack = (card.getAttribute('data-stack') || '')
+          .split(',')
+          .map((t) => t.trim().toLowerCase());
+        const isMatch = Array.from(allMatchTags).some((tag) => cardStack.includes(tag));
+        card.classList.toggle('is-matched', isMatch);
+        card.classList.toggle('is-dimmed', !isMatch);
+      });
+
+      const labelText = activeNames.join(' · ');
+      if (filterNameEn) filterNameEn.textContent = labelText;
+      if (filterNameEs) filterNameEs.textContent = labelText;
+      if (banner) banner.hidden = false;
+    }
+
+    // Tabs por categoría
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.getAttribute('data-category-filter');
+
+        tabs.forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+
+        chips.forEach((chip) => {
+          const cat = chip.getAttribute('data-category');
+          chip.style.display = selected === 'all' || cat === selected ? 'inline-flex' : 'none';
+        });
+      });
+    });
+
+    // Selección acumulativa de tecnologías
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const techId = chip.getAttribute('data-tech-id');
+        if (!techId) return;
+
+        if (selectedTechs.has(techId)) {
+          selectedTechs.delete(techId);
+        } else {
+          const name = chip.getAttribute('data-tech-name') || '';
+          const tags = (chip.getAttribute('data-match-tags') || '')
+            .split(',')
+            .map((t) => t.trim().toLowerCase())
+            .filter(Boolean);
+          selectedTechs.set(techId, { name, tags });
+        }
+
+        applyProjectFilter();
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      selectedTechs.clear();
+      applyProjectFilter();
+    });
+  });
+</script>

@@ -1,0 +1,300 @@
+---
+import "../styles/global.css";
+import ProjectCard from "../components/ProjectCard.astro";
+import TechStack from "../components/TechStack.astro";
+import { productionProjects, publicProjects } from "../data/projects";
+
+const CV_EN_URL = "https://a6575.github.io/assets/cv/cv-astrid-alvarado-en.pdf";
+const CV_ES_URL = "https://a6575.github.io/assets/cv/cv-astrid-alvarado-es.pdf";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Astrid Alvarado — AI Developer & Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Astrid Alvarado: AI Developer & Software Engineer. AI agents, workflow automation, FastAPI, Flask, and C++."
+    />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        // 1. Theme detection (saved > system)
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        const theme = savedTheme || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+
+        // 2. Language detection (saved > browser language if 'es' > default 'en')
+        const savedLang = localStorage.getItem("lang");
+        const browserLang = (navigator.language || "en").toLowerCase();
+        const lang = savedLang || (browserLang.startsWith("es") ? "es" : "en");
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.setAttribute("lang", lang);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="https://a6575.github.io/" class="top-badge">
+        <span>←</span>
+        <span class="lang-en">Digital Card</span>
+        <span class="lang-es">Tarjeta Digital</span>
+      </a>
+
+      <div class="nav-actions">
+        <a
+          href={CV_EN_URL}
+          download="Astrid_Alvarado_CV_EN.pdf"
+          class="btn-mini lang-en"
+        >
+          Download CV
+        </a>
+        <a
+          href={CV_ES_URL}
+          download="Astrid_Alvarado_CV_ES.pdf"
+          class="btn-mini lang-es"
+        >
+          Descargar CV
+        </a>
+
+        <button
+          id="lang-toggle"
+          class="lang-btn"
+          type="button"
+          aria-label="Switch language"
+        >
+          <span class="lang-en">ES</span>
+          <span class="lang-es">EN</span>
+        </button>
+
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          type="button"
+          aria-label="Toggle color theme"
+        >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="portfolio-container">
+      <!-- Hero -->
+      <section class="hero-section">
+        <div class="hero-eyebrow">
+          <span class="status-dot"></span>
+          <span>AI Developer & Software Engineer</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="lang-en">
+            Hi, I'm <span class="gradient-text">Astrid Alvarado</span>.
+          </span>
+          <span class="lang-es">
+            Hola, soy <span class="gradient-text">Astrid Alvarado</span>.
+          </span>
+        </h1>
+
+        <p class="hero-desc">
+          <span class="lang-en">
+            Computer Science student (USB) and Associate AI Developer building
+            production AI agents, LLM tooling, and backend automation systems
+            that turn multi-day manual workflows into minutes.
+          </span>
+          <span class="lang-es">
+            Estudiante de Ingeniería en Computación (USB) y Associate AI
+            Developer construyendo agentes de IA, herramientas con LLMs y
+            sistemas backend de automatización en producción.
+          </span>
+        </p>
+
+        <div class="hero-cta">
+          <a
+            href={CV_EN_URL}
+            download="Astrid_Alvarado_CV_EN.pdf"
+            class="btn btn-primary lang-en"
+          >
+            Download CV (EN)
+          </a>
+          <a
+            href={CV_ES_URL}
+            download="Astrid_Alvarado_CV_ES.pdf"
+            class="btn btn-primary lang-es"
+          >
+            Descargar CV (ES)
+          </a>
+
+          <a
+            href="https://github.com/A6575"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            GitHub @A6575
+          </a>
+
+          <span class="btn btn-ghost">
+            <span class="lang-en">✦ AI Assistant (Coming Soon)</span>
+            <span class="lang-es">✦ Asistente IA (Próximamente)</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Interactive Tech Stack -->
+      <TechStack />
+
+      <!-- Production Systems (Generic Case Studies) -->
+      <section class="section">
+        <h2 class="section-title">
+          <span class="lang-en">Production Impact</span>
+          <span class="lang-es">Impacto en Producción</span>
+        </h2>
+        <p class="section-subtitle">
+          <span class="lang-en">
+            Selected automation & backend systems deployed in containerized
+            Linux environments.
+          </span>
+          <span class="lang-es">
+            Sistemas de automatización y backend desplegados en entornos Linux
+            con contenedores.
+          </span>
+        </p>
+
+        <div class="cards-grid">
+          {productionProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+
+      <!-- Public & Technical Projects -->
+      <section class="section">
+        <h2 class="section-title">
+          <span class="lang-en">Projects & Open Source</span>
+          <span class="lang-es">Proyectos & Código Abierto</span>
+        </h2>
+        <p class="section-subtitle">
+          <span class="lang-en">
+            Algorithms, machine learning, and web applications.
+          </span>
+          <span class="lang-es">
+            Algoritmos, machine learning y aplicaciones web.
+          </span>
+        </p>
+
+        <div class="cards-grid two-cols">
+          {publicProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section class="section">
+        <h2 class="section-title">
+          <span class="lang-en">Education & Certifications</span>
+          <span class="lang-es">Educación & Certificaciones</span>
+        </h2>
+
+        <div class="edu-grid">
+          <div class="skill-group">
+            <h4>
+              <span class="lang-en">B.Sc. in Computer Science</span>
+              <span class="lang-es">Ingeniería en Computación</span>
+            </h4>
+            <p>Universidad Simón Bolívar · Caracas (2018 – 2026)</p>
+          </div>
+          <div class="skill-group">
+            <h4>
+              <span class="lang-en">Selected Certifications</span>
+              <span class="lang-es">Certificaciones Destacadas</span>
+            </h4>
+            <p>
+              <span class="lang-en">
+                Practical AI Immersion (Daxus Latam) · Python for Data Science
+                (IBM / edX)
+              </span>
+              <span class="lang-es">
+                Inmersión IA en la Práctica (Daxus Latam) · Python for Data
+                Science (IBM / edX)
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        © 2026 Astrid Alvarado ·
+        <a href="https://a6575.github.io/">
+          <span class="lang-en">Back to Digital Card</span>
+          <span class="lang-es">Volver a la Tarjeta Digital</span>
+        </a>
+      </p>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+
+        // Theme toggle
+        const themeBtn = document.getElementById("theme-toggle");
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+        mediaQuery.addEventListener("change", (e) => {
+          if (!localStorage.getItem("theme")) {
+            root.setAttribute("data-theme", e.matches ? "dark" : "light");
+          }
+        });
+
+        themeBtn?.addEventListener("click", () => {
+          const current = root.getAttribute("data-theme") || "light";
+          const next = current === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("theme", next);
+        });
+
+        // Language toggle
+        const langBtn = document.getElementById("lang-toggle");
+        langBtn?.addEventListener("click", () => {
+          const current = root.getAttribute("data-lang") || "en";
+          const next = current === "en" ? "es" : "en";
+          root.setAttribute("data-lang", next);
+          root.setAttribute("lang", next);
+          localStorage.setItem("lang", next);
+        });
+      })();
+    </script>
+  </body>
+</html>
